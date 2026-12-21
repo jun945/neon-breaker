@@ -10,7 +10,13 @@ Pure static HTML5 canvas — no build step, no dependencies, no network. Runs of
 
 ## Play
 
-Open `game/index.html` in a browser, or serve the folder:
+**[Play Neon Breaker in your browser](https://jun945.github.io/neon-breaker/game/)**
+
+[![A Neon Breaker run](screenshots/2-play.jpg)](https://jun945.github.io/neon-breaker/game/)
+
+For local play, run `python3 -m http.server 8080 --bind 127.0.0.1 --directory game` from the repo root and visit http://127.0.0.1:8080/. Opening the HTML via `file://` can block ES modules. No internet connection is needed once you have the files.
+
+Alternatively, with Node.js 24:
 
 ```sh
 node serve.ts          # http://localhost:8080
@@ -38,6 +44,10 @@ $env:OUTPUT_DIR = "out"; node main.ts
 ```
 
 `main.ts` copies `game/` and `screenshots/` into the output directory and writes `dossier.json` with `vendor/makefun-game.ts`.
+
+## Check the game logic
+
+Run `node --test world.test.mjs` with Node.js 24. The tests cover starting a run, multiplier thresholds and seeded layouts. For browser changes, also check touch controls, pause and mute on a real device.
 
 ## Structure
 
